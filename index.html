@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>yourname.blog</title>
+  <meta name="description" content="Interactive personal portfolio template — click any OpenCV-style frame in the photo to explore About Me, Projects, Awards, Certificates, and Education." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Seamless studio-lighting side extension canvas -->
+  <canvas id="backdrop-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal top HUD -->
+  <header class="top-hud">
+    <a href="#" class="brand" id="brand-reset">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name" id="brand-name">yourname.blog</span>
+    </a>
+    <div class="hud-hint" id="hud-hint">
+      <span class="mono-tag">ROI: 5</span>
+      <span class="hint-text">Click any frame to inspect</span>
+    </div>
+  </header>
+
+  <!-- Main responsive stage -->
+  <main class="stage" id="stage">
+    <div class="photo-frame" id="photo-frame">
+      <img
+        id="hero-photo"
+        src="assets/scene.png"
+        alt="Workspace scene with interactive object frames"
+        width="1084"
+        height="1451"
+        decoding="async"
+      />
+      <div class="boxes-layer" id="boxes-layer" role="region" aria-label="Interactive photo regions">
+        <!-- Populated by app.js from data.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Quick-jump bar (bottom center) -->
+  <nav class="quick-nav" id="quick-nav" aria-label="Section shortcuts">
+    <!-- Populated by app.js -->
+  </nav>
+
+  <!-- Subtle template credit -->
+  <a
+    class="credit-badge"
+    href="https://ibrohim.work"
+    target="_blank"
+    rel="noopener noreferrer"
+  >by Ibrohim Bahritidinov</a>
+
+  <!-- Scrim for mobile bottom sheet / small desktop -->
+  <div class="drawer-scrim" id="drawer-scrim" aria-hidden="true"></div>
+
+  <!-- Info Drawer (desktop side drawer / mobile bottom sheet) -->
+  <aside
+    class="info-drawer"
+    id="info-drawer"
+    role="dialog"
+    aria-modal="false"
+    aria-hidden="true"
+    aria-labelledby="drawer-title"
+  >
+    <div class="sheet-handle-wrap" id="sheet-handle" aria-hidden="true">
+      <div class="sheet-handle"></div>
+    </div>
+
+    <div class="drawer-header">
+      <div class="drawer-meta-row">
+        <span class="drawer-eyebrow" id="drawer-eyebrow">ROI // 00</span>
+        <!-- <span class="drawer-conf" id="drawer-conf">CONF 0.99</span> -->
+      </div>
+      <div class="drawer-title-row">
+        <h2 class="drawer-title" id="drawer-title">Section Title</h2>
+        <button type="button" class="close-btn" id="drawer-close" aria-label="Close panel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="drawer-summary" id="drawer-summary"></p>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <!-- Populated by app.js -->
+    </div>
+
+    <footer class="drawer-footer" id="drawer-nav" aria-label="Switch section">
+      <!-- Populated by app.js -->
+    </footer>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
